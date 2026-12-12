@@ -147,9 +147,11 @@ jobs:
           TALOS_VERSION: ${{ inputs.talos_version }}
           GHCR_ACTOR: ${{ github.actor }}
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          CRANE_VERSION=$(curl -sf https://api.github.com/repos/google/go-containerregistry/releases/latest | jq -r .tag_name)
-          curl -sL "https://github.com/google/go-containerregistry/releases/download/${CRANE_VERSION}/go-containerregistry_Linux_x86_64.tar.gz" | tar xzf - crane
+          gh release download --repo google/go-containerregistry \
+            --pattern go-containerregistry_Linux_x86_64.tar.gz --output crane.tar.gz
+          tar xzf crane.tar.gz crane
           sudo mv crane /usr/local/bin/
           echo "${GHCR_TOKEN}" | crane auth login ghcr.io -u "${GHCR_ACTOR}" --password-stdin
 
@@ -197,9 +199,11 @@ jobs:
         env:
           GHCR_ACTOR: ${{ github.actor }}
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          CRANE_VERSION=$(curl -sf https://api.github.com/repos/google/go-containerregistry/releases/latest | jq -r .tag_name)
-          curl -sL "https://github.com/google/go-containerregistry/releases/download/${CRANE_VERSION}/go-containerregistry_Linux_x86_64.tar.gz" | tar xzf - crane
+          gh release download --repo google/go-containerregistry \
+            --pattern go-containerregistry_Linux_x86_64.tar.gz --output crane.tar.gz
+          tar xzf crane.tar.gz crane
           sudo mv crane /usr/local/bin/
           echo "${GHCR_TOKEN}" | crane auth login ghcr.io -u "${GHCR_ACTOR}" --password-stdin
 
