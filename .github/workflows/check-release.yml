@@ -33,7 +33,7 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          RELEASE=$(curl -sf https://api.github.com/repos/siderolabs/talos/releases/latest)
+          RELEASE=$(gh api repos/siderolabs/talos/releases/latest)
           LATEST=$(jq -r .tag_name <<<"$RELEASE")
           PUBLISHED=$(jq -r .published_at <<<"$RELEASE")
 
